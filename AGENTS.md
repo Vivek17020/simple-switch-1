@@ -1,30 +1,41 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Project decisions
 
-## What Lovable manages
+- Frontend unit tests use Vitest with jsdom in `vitest.config.ts` and shared setup in `src/test/setup.ts`, matching the Vite React environment.
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+- Keep TheBulletinBriefs maintenance inside the existing `telegram-webhook` Edge Function so scheduled reviews reuse the verified admin Telegram approval flow and existing service credentials.- Class 1–12 resources (notes, PDFs, affiliate books, coaching offers) live in the additive `school_resources` table and render on `/students` pages; affiliate links use rel="sponsored nofollow" so they stay AdSense/Google compliant.
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+- TheBulletinBriefs article refreshes follow a GEO structure (quick-answer box, facts table, question headings, FAQ) defined in the `bulletin_agent.ts` refresh prompt, styled by `.geo-*` classes in `src/index.css`, so AI answer engines can extract and cite articles while edits still go through Telegram approval.
+- Bot connector keys (Lovable, Telegram, Search Console, Semrush) are read from Supabase Vault via `_shared/connector_keys.ts` (env only as fallback), because this external Supabase project does not receive Lovable connector key updates; resync with `telegram-webhook?sync=connectors`, which only stores keys that reach the UPSC bot and the owned Search Console property.
+- Keyword/gap data in the SEO bot cascades Semrush → Firecrawl → Search Console (`/gaps` and refresh enrichment); any Semrush or Firecrawl failure or quota error must silently fall to the next tier so the bot never stops.
+- Technology-hub articles (generated with a Gemini Flash model for cost) are drafted by `cluster_agent.ts` (via @thebulletinbriefsbot `/cluster`) from `tech_cluster_queries`; they set `articles.tech_meta` and never use `image_url`, and `ArticlePage` switches to the diagram-led layout (Mermaid, copy-code, TOC, TechArticle + FAQ schema) whenever `tech_meta` is present, so the format stays GeeksforGeeks-style without a separate route.
+- The news homepage "Featured Stories" only shows articles with a real featured image; image-less tech guides are reached through the Technology Hub topic cards linking to `/category/:slug`, keeping the homepage AdSense-clean.
+- Scheduled Technology drafting: pg_cron `bulletin-cluster-pulse` posts `cluster_pulse` to the bulletin bot, one draft per run, skipped while a draft awaits review — keeps publishing paced and credits safe.
+- Amazon affiliate picks are added via the UPSC bot (any message with an Amazon link → `product_agent.ts`, saved inactive until Telegram approval) and come from `affiliate_products` (matched by article `category_id`, topped up with category-less general picks, max 3) and render only in the disclosed `AffiliateRecommendations` box below the article body, never inside content; links use rel="sponsored nofollow" and AdSense Auto Ads config is never modified, keeping the AdSense account safe.
+- Vercel `middleware.ts` verifies every `/article/<slug>` live against Supabase: missing → 410 Gone (noindex), Web3/UPSC → 301 to `/<section>/<cat>/<slug>`, fail-open on API errors; never add static `public/*sitemap*.xml` files because they shadow the dynamic `api/` sitemaps on Vercel.
+- Exam articles (linked in `exam_article_links` or in Jobs/exam categories) have editor-placed internal links: the bulletin bot refresh never adds, removes or rewords their links; if a proposal changes any internal link, the body is kept unchanged (checked at proposal and again at apply).
+- Web3 internal links follow `src/lib/web3-links.ts` (mirrored in `telegram-webhook/web3_links.ts`): published Web3 slug → `/web3forindia/<cat>/<slug>`, missing → closest Web3 hub, never out of the Web3 section; the page fixes links on display, middleware 301s missing Web3 slugs to hubs, and the bot's `/web3 fix` saves repairs only on Sat/Sun IST after an admin tap — keeps Web3 authority siloed and bulk edits off weekdays.
+- Exam articles are drafted by `exam_agent.ts` (@thebulletinbriefsbot `/exam`, daily pg_cron `bulletin-exam-pulse`) from `exam_cluster_queries` (exam × 6 siblings); a topic already covered by a live article is marked `covered` and routed to the existing refresh flow, publish is blocked without a ≥1200px landscape featured image, and publishing links the article into `exam_article_links` — keeps zero cannibalization, Discover/homepage eligibility and ExamBriefs sync.
+- Low-CTR page-1 articles (pos 4–12, 1500+ impressions, CTR <1%) get title+meta-only proposals from `proposeCtrBoost` in `bulletin_agent.ts` (`/ctr`, and first priority in each scheduled scan), applied only after an admin tap — fixes snippets without touching article bodies.
+- Private job listings (`/private-jobs`) are kept out of every sitemap and served with `noindex, follow` (vercel.json X-Robots-Tag + page meta), not robots.txt Disallow, so Google can see the noindex and drop them — protects crawl budget for articles.
+- Hackathon listings and pending submissions live in additive public-schema tables; public clients can read only verified, published listings and submit pending events, while editorial access stays server-side through the existing Telegram admin approval flow to protect contact details and publishing integrity.
+- The public Hackathon Radar uses lazy-loaded React Router pages backed by a typed service over the existing event table; every public query stays limited to published, verified rows so drafts remain private until editorial approval.
+- Public hackathon submissions enter the existing pending-only table; only allow-listed Telegram admins may approve and publish verified event records through `telegram-webhook`, keeping submitter details and unreviewed content out of public views.
+- Cross-site Hackathon Radar promotions reuse one shared component backed by `fetchPublishedHackathons`, so student and technology pages show only verified, published events.
+- Sitemap index entries omit `<lastmod>` unless a child sitemap exposes a reliable, content-specific change timestamp; generation time is never used.
+- Global event discovery uses additive country, city, and global-event tables plus a typed service that explicitly filters verified published records, preserving Hackathon Radar data and URLs.
+- Keep global discovery in the lazy-loaded public `/events` page and read only through the typed global-events service, so the new directory remains separate from existing hackathon URLs.
+- Resolve global event detail pages by slug through the published-and-verified service and derive Event JSON-LD only from visible verified fields, preserving existing discovery and Hackathon URLs.
+- Global events enter via @thebulletinbriefsbot `/event` (`telegram-webhook/global_event_review.ts`): new rows are saved pending/unverified and published only by an allow-listed admin's Approve tap (`evpub`/`evrej`); duplicates match source_identity+source_event_id, slug, or official_url and update in place keeping slug and review state; unknown countries/cities are auto-registered from ISO codes.
+- Bulk event review (`/events_review`, `/events_approve_all [source]`, `/events_reject_all [source]`) always asks for a confirm tap and publishes only upcoming pending events, so one stray command can't take past or unreviewed batches live.
+- Global event URLs are rendered into the existing `/sitemap.xml` function via `api/_sitemaps/events.js` (published, verified, not-ended only), never a new `api/*` file, because Vercel Hobby caps serverless functions at 12.
+- Telegram JSON event uploads use `event_file_intake.ts` within the existing webhook, skip existing records without changing their content or review state, and stage new rows for the existing bulk-confirmation flow; this avoids temporary import functions and unapproved edits to live listings.
+- Global event country slugs resolve before event slugs on the shared `/events/:slug` path, while city pages use `/events/:countrySlug/:citySlug`; keep both page types on the existing event services and sitemap handler so detail URLs remain stable and Vercel's function limit is respected.
+- Tech-guide event panels load only on `tech_meta` articles, use the published global-event service, and stay outside stored article content so event links never rewrite editorial copy.
+- Keep event-topic taxonomy and matching in one plain JavaScript module shared by the frontend and existing sitemap builder, so SEO hub eligibility stays consistent without adding serverless routes.
+- Event topic hubs live at `/events/topic/:topicSlug` (registered before `/events/:slug`), reuse `global-event-topics.js` for matching, are noindexed below the minimum active-event count, and enter the existing events sitemap only when indexable — keeps thin hubs out of Google.
+- Weekly event intake: pg_cron `bulletin-event-pulse` (Sun 03:00 UTC) and `/event_pulse` run `telegram-webhook/event_pulse.ts`, which pulls the free tech-conferences/conference-data GitHub feed, keeps only events 7–365 days out with a live HTTPS site and a resolvable country/city, stages max 40 new rows per run as pending (`source_identity = conference-data`), and asks admins for one bulk confirm tap — nothing auto-publishes, keeping the admin-approval rule.
+
+- Event detail JSON-LD requires a real ISO event start date (never registration dates); hackathon schema lives in `src/lib/hackathon-schema.ts` with shared date/URL validation. Catalog items are WebPage links, and unknown prices/performers are never invented, preventing invalid or misleading rich results.
+- Permanently retired public tools are handled in root `middleware.ts` before the SPA shell: return 410 for their legacy URLs and remove them from all sitemap generators so retired pages cannot keep loading global scripts or re-enter search discovery.
+- Tech-hub drafts must pass `cluster_quality.ts`: no filler phrases (`FLUFF_PHRASES`), a 2-sentence direct-answer opening, and at least one https official-source link; buyer-intent topics are phase 0 `C###` rows in `cluster_plan.json` so they draft first — targets commercial keywords without tripping Google's automated-content scrutiny.
+- Only `AdSenseSPAHandler` loads ads after allowed, ready content; blocked navigation pauses the executed script.

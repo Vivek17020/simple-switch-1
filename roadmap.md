@@ -1,0 +1,98 @@
+# Hackathon Bot Intake
+
+- [x] Register TheBulletinBriefsBot's Telegram command menu.
+- [x] Add `/hackathon` help/count response and safe object/array JSON intake.
+- [x] Validate and upsert admin-provided events without changing existing listing URLs.
+- [x] Test the parser and validation rules, deploy the webhook, and verify deployment.
+
+# Global Student & Tech Events — Phase 1
+
+- [x] Add additive country, city, and global event tables with publication gating and validation.
+- [x] Add local event types, validation helpers, and published-only data access functions.
+- [x] Test event validation, publication visibility, duplicate source identity, and existing hackathon URL stability.
+- [x] Confirm the tables are available in the connected Supabase project.
+
+# Global Student & Tech Events — Phase 2
+
+- [x] Build the public `/events` discovery page using verified, published listings only.
+- [x] Add search and filters for country, city, event type, format, cost, and international eligibility.
+- [x] Add desktop/mobile navigation links and clear loading, error, empty, and no-match states.
+- [x] Test event cost classification used by the free/paid filter.
+
+# Global Student & Tech Events — Phase 3
+
+- [ ] Add `/events/:slug` using the published-and-verified event lookup only.
+- [ ] Show local event and visitor timezone times, original listed currency, event lifecycle, eligibility, and verified listing/organizer details.
+- [ ] Add accurate per-event metadata and `schema.org/Event` JSON-LD from available verified facts only.
+- [ ] Link discovery cards to detail pages while preserving the official organizer link and all existing Hackathon URLs.
+- [ ] Test timezone conversion, currency formatting, schema visibility, and the detail-page browser flow.
+# Four-country event import
+
+- [ ] Import the remaining upcoming FR, GB, AU and NZ events through Telegram JSON intake; datasets are not present in the current workspace.
+- [x] Remove the temporary importer from source.
+- [ ] Confirm remote importer deletion — Supabase deletion failed; endpoint currently returns 404.
+- [ ] Verify new public listings after the import succeeds.
+
+# Telegram event JSON uploads
+
+- [x] Make both `/event` and `/events` prompt for an admin-only Eventbrite/standard JSON file upload when no inline JSON is supplied.
+- [x] Stage new valid listings privately, skip duplicates, and report invalid/past records.
+- [x] Support `/approve_all` and existing bulk commands with a confirmation tap.
+- [ ] Verify the actual Telegram upload and confirmation tap on the deployed bot; code tests pass and the updated function is deployed, but a real admin Telegram interaction remains unverified.
+
+# Global Events country and city hubs
+
+- [x] Wire country and city pages while preserving existing event-detail URLs.
+- [x] Add discoverable country links from `/events` and `BreadcrumbList` structured data.
+- [x] Add upcoming, published location URLs to the existing dynamic sitemap and test eligibility.
+- [x] Verify country and city pages in the running app.
+
+# Global Events topic hubs and retention
+
+- [ ] Add a shared, tested event-topic taxonomy and indexable `/events/topic/:topicSlug` pages.
+- [ ] Add only sufficiently populated active topic hubs to the existing dynamic event sitemap.
+- [ ] Add Google Calendar and iCal exports to event detail pages.
+- [ ] Add contextual event-interest signup bars using existing newsletter preferences.
+- [ ] Add sponsor/feature inquiry links using the published contact email without invented rates.
+- [ ] Verify routes, filters, signup persistence, calendar exports, sitemap eligibility, and responsive layout.
+- [ ] Decide and implement a scheduled event-alert email sender; the current newsletter sender only distributes article digests.
+
+# Event structured-data correction
+
+- [x] Replace incomplete Event entities in hackathon catalog markup.
+- [x] Guard detail schemas with real event dates and include verified organizer links and free-entry offers.
+- [x] Test schema rules and verify public pages before committing.
+
+# Retire Social Downloader Pages
+
+- [x] Remove Instagram and YouTube Shorts downloaders and the empty video-tools hub from routes, public listings, and sitemap generators.
+- [x] Return 410 for retired downloader URLs and redirect the former video-tools hub to `/tools`.
+- [ ] Remove the Instagram download service from the live Supabase project and verify remaining student tools stay available.
+- [ ] Run focused regression tests and check the preview.
+
+# Affiliate offers: Hostinger, DigitalOcean, Udemy
+
+- [x] Store the three owner referral links in `affiliate_products` (Hostinger → AI, DigitalOcean → Science & Tech, Udemy → Education), active so they render in the box.
+- [x] Make the box disclosure cover every programme, not just Amazon, and give each offer its own button label.
+- [x] Show the box on tech guides as well as news and exam articles.
+- [x] Verify the box renders with the new offers on an Education article, a Science & Tech article, and a tech guide.
+
+# Content-only AdSense loading
+
+- [x] Remove the initial AdSense script and connection hints; preserve verification metadata.
+- [x] Gate loading on approved routes and successfully rendered nonempty content, preserving private-view pauses.
+- [x] Test delayed loading, interaction, cancellation, blocked pages and navigation: 38 focused tests and six preview checks passed (AdSense network stubbed to avoid test impressions).
+
+# Tech author identity
+
+- [ ] Store Aditya Verma’s public identity and LinkedIn link; preserve existing author URLs.
+- [ ] Update article/profile bylines and structured data; assign future tech drafts consistently.
+- [ ] Test assignment, verify public pages and commit changes.
+
+# SEO schema, crawlers, and answer-first prompts
+
+- [x] Emit article and FAQ structured data together as linked nodes in one JSON-LD graph.
+- [x] Explicitly allow AI search crawlers while keeping admin paths blocked and removing the global crawl delay.
+- [x] Strengthen exam and article-refresh prompts with answer-first, self-contained, fact-consistent writing rules.
+- [x] Add and run focused structured-data tests; verify the preview build and a rendered article.
+- [x] Return standalone article HTML to crawlers without recursively fetching the app shell; test article metadata and body output.

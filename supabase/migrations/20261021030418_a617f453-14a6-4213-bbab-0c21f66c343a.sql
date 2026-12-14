@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.assign_tech_contributor() FROM PUBLIC, anon, authenticated;
