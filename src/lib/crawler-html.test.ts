@@ -35,7 +35,7 @@ describe("renderArticleHtml", () => {
     expect(count(html, /<title>/g)).toBe(1);
     expect(html).toContain('name="description" content="State-wise SSC MTS cut off marks."');
     expect(count(html, /name="description"/g)).toBe(1);
-    expect(html).toContain(`<link data-rh="true" rel="canonical" href="${canonical}" />`);
+    expect(html).toContain(`<link rel="canonical" href="${canonical}" />`);
     expect(count(html, /rel="canonical"/g)).toBe(1);
   });
 
