@@ -1,0 +1,1 @@
+ALTER TABLE public.telegram_channel_posts ADD COLUMN IF NOT EXISTS draft_ids uuid[];

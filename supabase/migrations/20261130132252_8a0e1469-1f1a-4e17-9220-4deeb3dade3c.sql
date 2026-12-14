@@ -1,0 +1,1 @@
+GRANT INSERT (id) ON public.hackathon_submissions TO anon, authenticated;

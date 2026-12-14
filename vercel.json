@@ -1,0 +1,642 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "functions": {
+    "api/sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/sitemap-index.xml.js": {
+      "maxDuration": 10
+    },
+    "api/news-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/web-stories-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/videos-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/web3-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/sitemap-tools.xml.js": {
+      "maxDuration": 10
+    },
+    "api/upsc-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/exam-sections-sitemap.xml.js": {
+      "maxDuration": 10
+    },
+    "api/amp-story.js": {
+      "maxDuration": 10
+    },
+    "api/rss.xml.js": {
+      "maxDuration": 10
+    }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "thebulletinbriefs.in"
+        }
+      ],
+      "destination": "https://www.thebulletinbriefs.in/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/:slug",
+      "destination": "/amp-story/:category/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/technology/:slug",
+      "destination": "/amp-story/Tech/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/economy/:slug",
+      "destination": "/amp-story/Business/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/tech/:slug",
+      "destination": "/amp-story/Tech/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/business/:slug",
+      "destination": "/amp-story/Business/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/global/:slug",
+      "destination": "/amp-story/Global/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/technology/:slug",
+      "destination": "/amp-story/Tech/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/economy/:slug",
+      "destination": "/amp-story/Business/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/tech/:slug",
+      "destination": "/amp-story/Tech/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/business/:slug",
+      "destination": "/amp-story/Business/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/global/:slug",
+      "destination": "/amp-story/Global/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/indian-army-s-brahmos-missile-precision-strike-in-bay-of-bengal",
+      "destination": "/amp-story/defence-technology/indian-armys-brahmos-missile-precision-strike-in-bay-of-bengal",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/indian-army-s-brahmos-missile-precision-strike-in-bay-of-bengal",
+      "destination": "/amp-story/defence-technology/indian-armys-brahmos-missile-precision-strike-in-bay-of-bengal",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-blockchain-revolution-from-0-28b-to-4-3b-by-2025",
+      "destination": "/amp-story/blockchain-india/indias-blockchain-revolution-from-dollar028b-to-dollar43b-by-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/india-s-blockchain-revolution-from-0-28b-to-4-3b-by-2025",
+      "destination": "/amp-story/blockchain-india/indias-blockchain-revolution-from-dollar028b-to-dollar43b-by-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/pm-modi-at-g7-india-s-growing-global-influence",
+      "destination": "/amp-story/news/pm-modi-at-g7-indias-growing-global-influence",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/pm-modi-at-g7-india-s-growing-global-influence",
+      "destination": "/amp-story/news/pm-modi-at-g7-indias-growing-global-influence",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/t20-world-cup-2024-india-dominates-usa-secures-super-8",
+      "destination": "/amp-story/news/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/t20-world-cup-2024-india-dominates-usa-secures-super-8",
+      "destination": "/amp-story/news/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-2024-india-s-medical-exam-in-crisis",
+      "destination": "/amp-story/education/neet-ug-2025-indias-medical-exam-in-crisis",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/neet-ug-2024-india-s-medical-exam-in-crisis",
+      "destination": "/amp-story/education/neet-ug-2025-indias-medical-exam-in-crisis",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/delhi-s-water-crisis-a-humanitarian-challenge",
+      "destination": "/amp-story/news/delhis-water-crisis-a-humanitarian-challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/delhi-s-water-crisis-a-humanitarian-challenge",
+      "destination": "/amp-story/news/delhis-water-crisis-a-humanitarian-challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-historic-cricket-world-cup-triumph",
+      "destination": "/amp-story/news/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/india-s-historic-cricket-world-cup-triumph",
+      "destination": "/amp-story/news/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/winter-immunity-boosters-ayurvedic-tips-for-november-2025",
+      "destination": "/amp-story/health/winter-immunity-warriors-ayurvedic-hacks-for-november-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/winter-immunity-boosters-ayurvedic-tips-for-november-2025",
+      "destination": "/amp-story/health/winter-immunity-warriors-ayurvedic-hacks-for-november-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-2024-controversy-leaks-and-re-exam-demands",
+      "destination": "/amp-story/education/neet-ug-2025-controversy-leaks-and-re-exam-demands",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/neet-ug-2024-controversy-leaks-and-re-exam-demands",
+      "destination": "/amp-story/education/neet-ug-2025-controversy-leaks-and-re-exam-demands",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "destination": "/amp-story/Defence/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "destination": "/amp-story/Defence/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/:slug-:timestamp(\\d{13})",
+      "destination": "/amp-story/:category/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/webstories/:category/:slug-:timestamp(\\d{13})",
+      "destination": "/amp-story/:category/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/delhi-s-water-crisis-a-humanitarian-challenge",
+      "destination": "/amp-story/:category/delhis-water-crisis-a-humanitarian-challenge",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-historic-cricket-world-cup-triumph",
+      "destination": "/amp-story/:category/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-startup-funding-winter-q2-2024-report",
+      "destination": "/amp-story/:category/indias-startup-funding-winter-q2-2024-report",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-brahmos-missile-test-stunned-the-world",
+      "destination": "/amp-story/:category/indias-brahmos-missile-test-stunned-the-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/why-india-s-brahmos-missile-test-stunned-the-world",
+      "destination": "/amp-story/:category/why-indias-brahmos-missile-test-stunned-the-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-big-wins-2025-current-affairs-highlights",
+      "destination": "/amp-story/:category/indias-big-wins-2025-current-affairs-highlights",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/india-s-blockchain-revolution-from-0-28b-to-4-3b-by-2025",
+      "destination": "/amp-story/:category/indias-blockchain-revolution-from-0-28b-to-4-3b-by-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/shocking-kohli-s-52nd-century-india-s-dominant-win",
+      "destination": "/amp-story/:category/shocking-kohlis-52nd-century-indias-dominant-win",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-2024-india-s-medical-exam-in-crisis",
+      "destination": "/amp-story/:category/neet-ug-2025-indias-medical-exam-in-crisis",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/news/t20-world-cup-2024-india-dominates-usa-secures-super-8",
+      "destination": "/amp-story/cricket/indias-historic-cricket-world-cup-triumph",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/modi-3-0-cabinet-key-portfolios-revealed",
+      "destination": "/amp-story/:category/modi-3-0-cabinet-continuity-key-portfolios-unveiled",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/jupiter-saturn-conjunction-what-it-means-for-you",
+      "destination": "/amp-story/astrology/jupiter-saturn-conjunction-what-it-means-for-you",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/aloo-tikki-chaat-your-perfect-winter-warmer",
+      "destination": "/amp-story/food/aloo-tikki-chaat-your-perfect-winter-warmer",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/revealed-kitchen-scraps-are-cleaning-powerhouses",
+      "destination": "/amp-story/lifestyle/revealed-kitchen-scraps-are-cleaning-powerhouses",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "destination": "/amp-story/ssb-exam-prep/shocking-secret-crack-ssb-in-30-days-officer-reveals-all",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/why-texas-tech-will-dominate-byu-in-big-12",
+      "destination": "/amp-story/college/why-texas-tech-will-dominate-byu-in-big-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/bitcoin-block-rewards-the-road-to-2140",
+      "destination": "/amp-story/smart-contracts/bitcoin-block-rewards-the-road-to-2140",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-2024-controversy-the-fight-for-fairness",
+      "destination": "/amp-story/:category/neet-ug-2025-controversy-the-fight-for-fairness",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-controversy-demands-for-re-exam-grow",
+      "destination": "/amp-story/education/neet-ug-controversy-demands-for-re-exam-grow",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/neet-ug-2024-controversy-leaks-and-re-exam-demands",
+      "destination": "/amp-story/education/neet-ug-2025-controversy-leaks-and-re-exam-demands",
+      "statusCode": 301
+    },
+    {
+      "source": "/amp-story/:category/winter-immunity-boosters-ayurvedic-tips-for-november-2025",
+      "destination": "/amp-story/health/winter-immunity-boosters-ayurvedic-tips-for-november-2025",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-2025-exam-pattern-tier-1-and-2-detailed-structure",
+      "destination": "/article/ssc-chsl-exam-pattern-tier-1-and-2-detailed-structure",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-2025-application-process-step-by-step-guide",
+      "destination": "/article/ssc-chsl-application-process-step-by-step-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-salary-2025-pay-scales-allowances-and-job-profiles-revealed",
+      "destination": "/article/ssc-chsl-salary-pay-scales-allowances-and-job-profiles-revealed",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-cgl-2025-exam-pattern-tier-wise-structure-detailed",
+      "destination": "/article/ssc-cgl-exam-pattern-tier-wise-structure-detailed",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-syllabus-2025-complete-guide-for-tier-1-and-2",
+      "destination": "/article/ssc-chsl-syllabus-complete-guide-for-tier-1-and-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/breakingfirst-3d-printed-windpipe-successfully-transplanted",
+      "destination": "/article/breaking-first-3d-printed-windpipe-successfully-transplanted",
+      "statusCode": 301
+    },
+    {
+      "source": "/upscbriefs/upsc-society/:articleSlug",
+      "destination": "/upscbriefs/society/:articleSlug",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-vacancy-2025-latest-updates-on-posts-and-trends",
+      "destination": "/article/ssc-chsl-vacancy-latest-updates-on-posts-and-trends",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-cut-off-2025-expected-previous-year-marks",
+      "destination": "/article/ssc-chsl-cut-off-expected-previous-year-marks",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-chsl-syllabus-2025-complete-guide-for-tier-1-and-2",
+      "destination": "/article/ssc-chsl-syllabus-complete-guide-for-tier-1-and-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/article/ssc-cgl-2026-exam-pattern-tier-wise-structure-detailed",
+      "destination": "/article/ssc-cgl-exam-pattern-tier-wise-structure-detailed",
+      "statusCode": 301
+    },
+    {
+      "source": "/upscbriefs/polity/%5BINTERNAL:social-justice-india%5D",
+      "destination": "/upscbriefs/polity",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/tb-briefs-favicon.png"
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/api/sitemap-index.xml"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap.xml"
+    },
+    {
+      "source": "/news-sitemap.xml",
+      "destination": "/api/news-sitemap.xml"
+    },
+    {
+      "source": "/web-stories-sitemap.xml",
+      "destination": "/api/web-stories-sitemap.xml"
+    },
+    {
+      "source": "/videos-sitemap.xml",
+      "destination": "/api/videos-sitemap.xml"
+    },
+    {
+      "source": "/web3-sitemap.xml",
+      "destination": "/api/web3-sitemap.xml"
+    },
+    {
+      "source": "/sitemap-tools.xml",
+      "destination": "/api/sitemap-tools.xml"
+    },
+    {
+      "source": "/upsc-sitemap.xml",
+      "destination": "/api/upsc-sitemap.xml"
+    },
+    {
+      "source": "/exambriefs-sitemap.xml",
+      "destination": "/api/exam-sections-sitemap.xml?s=exambriefs"
+    },
+    {
+      "source": "/ai-exam-hub-sitemap.xml",
+      "destination": "/api/exam-sections-sitemap.xml?s=ai-exam-hub"
+    },
+    {
+      "source": "/knowledge-sitemap.xml",
+      "destination": "/api/exam-sections-sitemap.xml?s=knowledge"
+    },
+    {
+      "source": "/rss",
+      "destination": "/api/rss.xml"
+    },
+    {
+      "source": "/amp-story/:category/:slug",
+      "destination": "/api/amp-story?category=:category&slug=:slug"
+    },
+    {
+      "source": "/amp-story/:slug",
+      "destination": "/api/amp-story?slug=:slug"
+    },
+    {
+      "source": "/((?!api/|amp-story/|ads\\.txt$).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap-index.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=3600, stale-while-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=3600, stale-while-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/news-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=3600, stale-while-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/web-stories-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=300, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/videos-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=3600, stale-while-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/web3-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=120, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap-tools.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=3600, stale-while-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/upsc-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=120, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/exambriefs-sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=300, stale-while-revalidate=60"
+        }
+      ]
+    },
+    {
+      "source": "/amp-story/:slug",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=7200"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/ads.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/private-jobs",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/private-jobs/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
+  ],
+  "trailingSlash": false
+}
