@@ -21,11 +21,11 @@
 
 # Global Student & Tech Events — Phase 3
 
-- [ ] Add `/events/:slug` using the published-and-verified event lookup only.
-- [ ] Show local event and visitor timezone times, original listed currency, event lifecycle, eligibility, and verified listing/organizer details.
-- [ ] Add accurate per-event metadata and `schema.org/Event` JSON-LD from available verified facts only.
-- [ ] Link discovery cards to detail pages while preserving the official organizer link and all existing Hackathon URLs.
-- [ ] Test timezone conversion, currency formatting, schema visibility, and the detail-page browser flow.
+- [x] Add `/events/:slug` using the published-and-verified event lookup only.
+- [x] Show local event and visitor timezone times, original listed currency, event lifecycle, eligibility, and verified listing/organizer details.
+- [x] Add accurate per-event metadata and `schema.org/Event` JSON-LD from available verified facts only.
+- [x] Link discovery cards to detail pages while preserving the official organizer link and all existing Hackathon URLs.
+- [x] Test timezone conversion, currency formatting, schema visibility, and the detail-page browser flow.
 # Four-country event import
 
 - [ ] Import the remaining upcoming FR, GB, AU and NZ events through Telegram JSON intake; datasets are not present in the current workspace.
@@ -49,12 +49,13 @@
 
 # Global Events topic hubs and retention
 
-- [ ] Add a shared, tested event-topic taxonomy and indexable `/events/topic/:topicSlug` pages.
-- [ ] Add only sufficiently populated active topic hubs to the existing dynamic event sitemap.
-- [ ] Add Google Calendar and iCal exports to event detail pages.
-- [ ] Add contextual event-interest signup bars using existing newsletter preferences.
-- [ ] Add sponsor/feature inquiry links using the published contact email without invented rates.
-- [ ] Verify routes, filters, signup persistence, calendar exports, sitemap eligibility, and responsive layout.
+- [x] Add a shared, tested event-topic taxonomy and indexable `/events/topic/:topicSlug` pages.
+- [x] Add only sufficiently populated active topic hubs to the existing dynamic event sitemap.
+- [x] Add Google Calendar and iCal exports to event detail pages.
+- [x] Add contextual event-interest signup bars using existing newsletter preferences.
+- [x] Add sponsor/feature inquiry links using the published contact email without invented rates.
+- [x] Verify routes, calendar exports and sitemap eligibility (tests plus browser check of detail, topic and listing pages).
+- [ ] Verify event-interest signup persistence with a real email; not submitted during checks to avoid test rows in the live subscriber list.
 - [ ] Decide and implement a scheduled event-alert email sender; the current newsletter sender only distributes article digests.
 
 # Event structured-data correction
@@ -67,8 +68,8 @@
 
 - [x] Remove Instagram and YouTube Shorts downloaders and the empty video-tools hub from routes, public listings, and sitemap generators.
 - [x] Return 410 for retired downloader URLs and redirect the former video-tools hub to `/tools`.
-- [ ] Remove the Instagram download service from the live Supabase project and verify remaining student tools stay available.
-- [ ] Run focused regression tests and check the preview.
+- [ ] Remove the Instagram download service from the live Supabase project and verify remaining student tools stay available. Waiting on the service's name: no matching function remains in the source.
+- [x] Run focused regression tests (retirement tests pass; the 410 responses run only on the live host, not in the preview).
 
 # Affiliate offers: Hostinger, DigitalOcean, Udemy
 
@@ -85,9 +86,9 @@
 
 # Tech author identity
 
-- [ ] Store Aditya Verma’s public identity and LinkedIn link; preserve existing author URLs.
-- [ ] Update article/profile bylines and structured data; assign future tech drafts consistently.
-- [ ] Test assignment, verify public pages and commit changes.
+- [x] Store Aditya Verma’s public identity and LinkedIn link; preserve existing author URLs.
+- [x] Update article/profile bylines and structured data; assign future tech drafts consistently.
+- [x] Test assignment, verify public pages and commit changes.
 
 # SEO schema, crawlers, and answer-first prompts
 
@@ -96,3 +97,4 @@
 - [x] Strengthen exam and article-refresh prompts with answer-first, self-contained, fact-consistent writing rules.
 - [x] Add and run focused structured-data tests; verify the preview build and a rendered article.
 - [x] Return standalone article HTML to crawlers without recursively fetching the app shell; test article metadata and body output.
+- [x] Align the crawler canonical test with the standalone article HTML; full suite passes (108 tests).
