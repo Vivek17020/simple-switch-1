@@ -11,6 +11,7 @@ import { Search, FileText, Download, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { format } from "date-fns";
+import { UpdatedBadge } from "@/components/public/updated-badge";
 
 export default function AdmitCards() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -55,8 +56,8 @@ export default function AdmitCards() {
   return (
     <>
       <Helmet>
-        <title>Government Exam Admit Cards 2025 - Download Hall Tickets</title>
-        <meta name="description" content="Download latest admit cards for SSC, UPSC, Banking, Railway, and other government exams 2025. Get direct download links for hall tickets." />
+        <title>Government Exam Admit Cards 2027 - Download Hall Tickets</title>
+        <meta name="description" content="Download latest admit cards for SSC, UPSC, Banking, Railway, and other government exams 2027. Get direct download links for hall tickets." />
         <meta name="keywords" content="admit cards, hall tickets, government exams, SSC admit card, UPSC admit card, banking exam admit card, railway admit card" />
         <link rel="canonical" href={`https://www.thebulletinbriefs.in/admit-cards`} />
       </Helmet>
@@ -70,12 +71,14 @@ export default function AdmitCards() {
           <div className="max-w-7xl mx-auto">
             <header className="text-center mb-12">
               <h1 className="text-4xl font-bold mb-4 text-foreground">
-                Government Exam Admit Cards 2025
+                Government Exam Admit Cards 2027
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 Download admit cards for all major government exams. Get direct download links and important instructions for SSC, UPSC, Banking, Railway, Defence, and other competitive exams.
               </p>
             </header>
+
+            <UpdatedBadge cycle="2027" dates={admitCards?.map((card) => card.updated_at || card.published_date)} />
 
             <div className="mb-8">
               <div className="relative max-w-xl mx-auto">
@@ -175,7 +178,7 @@ export default function AdmitCards() {
             {/* Permanent Article Content */}
             <article className="prose prose-lg dark:prose-invert max-w-none mt-12 [&>*]:mb-4 [&_p]:leading-relaxed">
               <div className="bg-card border rounded-lg p-8 mb-8">
-                <h2 className="text-3xl font-bold mb-4">About Government Exam Admit Cards 2025</h2>
+                <h2 className="text-3xl font-bold mb-4">About Government Exam Admit Cards 2027</h2>
                 <p className="text-base leading-relaxed">
                   An admit card, also known as a hall ticket or call letter, is an essential document that candidates must carry 
                   to the examination center. It serves as proof of registration and contains crucial information about the exam 

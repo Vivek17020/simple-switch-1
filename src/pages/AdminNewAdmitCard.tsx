@@ -90,7 +90,7 @@ export default function AdminNewAdmitCard() {
                 id="title"
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                placeholder="e.g., SSC CGL Admit Card 2025"
+                placeholder="e.g., SSC CGL Admit Card 2027"
                 required
               />
             </div>

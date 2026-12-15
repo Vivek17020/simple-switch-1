@@ -171,7 +171,7 @@ const UPSCResourcesPage = () => {
                   <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
                       <Badge className="bg-white/20 text-white mb-2">Most Downloaded</Badge>
-                      <h3 className="text-2xl font-bold mb-2">UPSC 2025 Complete Study Kit</h3>
+                      <h3 className="text-2xl font-bold mb-2">UPSC 2027 Complete Study Kit</h3>
                       <p className="text-indigo-100">
                         All-in-one PDF containing syllabus, booklist, study plan, and subject-wise notes
                       </p>

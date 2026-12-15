@@ -21,7 +21,7 @@ export default function CookiePolicy() {
             <div className="text-center">
               <h1 className="text-4xl font-bold mb-4">Cookie Policy</h1>
               <p className="text-xl text-muted-foreground">
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
             </div>
 

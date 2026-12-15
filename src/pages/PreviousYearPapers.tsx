@@ -9,6 +9,7 @@ import { Navbar } from "@/components/public/navbar";
 import { Footer } from "@/components/public/footer";
 import { BreadcrumbSchema } from "@/components/seo/breadcrumb-schema";
 import { PdfClusterDirectory } from "@/components/public/pdf-cluster-links";
+import { UpdatedBadge } from "@/components/public/updated-badge";
 
 export default function PreviousYearPapers() {
   const { data: exams, isLoading } = useQuery({
@@ -33,7 +34,7 @@ export default function PreviousYearPapers() {
   return (
     <>
       <Helmet>
-        <title>Previous Year Papers 2025 - Government Exam Question Papers</title>
+        <title>Previous Year Papers 2027 - Government Exam Question Papers</title>
         <meta 
           name="description" 
           content="Download previous year question papers for SSC, UPSC, Railway, Banking, Defence and all major government exams. Free PDF downloads with solutions." 
@@ -51,12 +52,14 @@ export default function PreviousYearPapers() {
           <div className="max-w-7xl mx-auto">
             <header className="text-center mb-12">
               <h1 className="text-4xl font-bold mb-4 text-foreground">
-                Government Exam Previous Year Papers 2025
+                Government Exam Previous Year Papers 2027
               </h1>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 Download previous year question papers for all major government competitive exams. Access SSC, UPSC, Banking, Railway, Defence, and state exam papers with detailed solutions.
               </p>
             </header>
+
+            <UpdatedBadge cycle="2027" dates={exams?.map((exam) => exam.updated_at)} />
 
             <PdfClusterDirectory />
 

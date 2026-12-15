@@ -98,3 +98,13 @@
 - [x] Add and run focused structured-data tests; verify the preview build and a rendered article.
 - [x] Return standalone article HTML to crawlers without recursively fetching the app shell; test article metadata and body output.
 - [x] Align the crawler canonical test with the standalone article HTML; full suite passes (108 tests).
+
+# Growth plan — tech & behind-the-scenes explainers
+
+- [x] Step 1: move exam pages, UPSC banner and admin hints to the 2027 cycle; add the updated badge to previous-year papers and the admit cards page.
+- [ ] Admit cards page has no public address (`AdmitCards` is imported in `src/App.tsx` but has no route) — waiting on the owner's decision to restore it.
+- [ ] Step 2: author profiles for Aarav M. and Vikram N. with short experience bios and Person schema.
+- [ ] Step 3: `explainer_cluster_queries` table and the explainer blueprint plan.
+- [ ] Step 4: `/explainer` command in the bulletin bot with the 1200px image gate and cross-section links.
+- [ ] Step 5: daily explainer cron pulse, one draft per run.
+- [ ] Step 6: companion Web Story per published explainer.

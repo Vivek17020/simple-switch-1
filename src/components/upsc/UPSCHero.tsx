@@ -7,21 +7,23 @@ interface UPSCHeroProps {
 
 const UPSCHero = memo(({ totalArticles }: UPSCHeroProps) => {
   const [daysToExam, setDaysToExam] = useState(0);
+  const [examYear, setExamYear] = useState(() => new Date().getFullYear());
   
   useEffect(() => {
     // UPSC Prelims date (usually 4th Sunday of May)
     const today = new Date();
     const currentYear = today.getFullYear();
     // If we're past May 25 of current year, show next year's exam
-    let examYear = currentYear;
+    let targetYear = currentYear;
     const thisYearExam = new Date(`${currentYear}-05-25`);
     if (today > thisYearExam) {
-      examYear = currentYear + 1;
+      targetYear = currentYear + 1;
     }
-    const prelimsDate = new Date(`${examYear}-05-25`);
+    const prelimsDate = new Date(`${targetYear}-05-25`);
     const diffTime = prelimsDate.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     setDaysToExam(Math.max(0, diffDays));
+    setExamYear(targetYear);
   }, []);
 
   // Memoize motivational quote to prevent recalculation
@@ -56,7 +58,7 @@ const UPSCHero = memo(({ totalArticles }: UPSCHeroProps) => {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight">
               Your Mission:
               <span className="block bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
-                Crack UPSC 2025
+                Crack UPSC {examYear}
               </span>
             </h1>
             
@@ -82,7 +84,7 @@ const UPSCHero = memo(({ totalArticles }: UPSCHeroProps) => {
             <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 md:p-8 text-center">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Flame className="w-6 h-6 text-orange-500 animate-pulse" />
-                <span className="text-sm font-semibold text-slate-400 uppercase tracking-wider">Days to Prelims 2025</span>
+                <span className="text-sm font-semibold text-slate-400 uppercase tracking-wider">Days to Prelims {examYear}</span>
               </div>
               
               <div className="text-6xl md:text-7xl font-black bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent mb-2">

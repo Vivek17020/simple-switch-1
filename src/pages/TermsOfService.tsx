@@ -21,7 +21,7 @@ export default function TermsOfService() {
             <div className="text-center">
               <h1 className="text-4xl font-bold mb-4">Terms of Service</h1>
               <p className="text-xl text-muted-foreground">
-                Last updated: January 2025
+                Last updated: December 2026
               </p>
             </div>
 

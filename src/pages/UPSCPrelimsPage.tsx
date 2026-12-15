@@ -148,7 +148,7 @@ const UPSCPrelimsPage = () => {
                 <CardContent className="p-8">
                   <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
-                      <h3 className="text-2xl font-bold mb-2">Prelims Strategy 2025</h3>
+                      <h3 className="text-2xl font-bold mb-2">Prelims Strategy 2027</h3>
                       <p className="text-blue-100">
                         6-month structured plan with daily targets, revision schedule, and mock test series
                       </p>
