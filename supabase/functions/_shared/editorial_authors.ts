@@ -28,6 +28,22 @@ export function editorialAuthorFor(section: string | null | undefined): Editoria
   return EDITORIAL_AUTHORS.find((a) => !!section && a.sections.includes(section)) ?? null;
 }
 
+/**
+ * Byline for a new article in a section: the section's editorial author when their
+ * profile exists, otherwise the desk name passed in (drafting never fails on a missing profile).
+ */
+export async function resolveEditorialByline(
+  sb: any, section: string, fallback: string,
+): Promise<{ author: string; author_id: string | null }> {
+  const persona = editorialAuthorFor(section);
+  if (!persona) return { author: fallback, author_id: null };
+  try {
+    const { data } = await sb.from('profiles').select('id, full_name').eq('username', persona.username).maybeSingle();
+    if (data?.id && data.full_name?.trim()) return { author: data.full_name.trim(), author_id: data.id };
+  } catch { /* fall through to the desk name */ }
+  return { author: fallback, author_id: null };
+}
+
 function password(): string {
   const b = crypto.getRandomValues(new Uint8Array(24));
   return btoa(String.fromCharCode(...b)).replace(/[^A-Za-z0-9]/g, 'x') + '!9a';

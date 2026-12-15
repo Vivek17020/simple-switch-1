@@ -8,6 +8,7 @@
  * Runs in the background from telegram-webhook.
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { resolveEditorialByline } from '../_shared/editorial_authors.ts';
 import {
   type Attachment,
   downloadTelegramFile,
@@ -530,7 +531,7 @@ export async function runAgent(postId: string): Promise<unknown> {
           slug,
           content: fullContent,
           excerpt: ai.article?.excerpt ? String(ai.article.excerpt) : null,
-          author: 'TheBulletinBriefs UPSC Desk',
+          ...(await resolveEditorialByline(supabase, 'upscbriefs', 'TheBulletinBriefs UPSC Desk')),
           category_id: categoryId,
           image_url: post.media_type === 'photo' ? mediaUrl : null,
           meta_title: ai.article?.meta_title ? String(ai.article.meta_title) : null,

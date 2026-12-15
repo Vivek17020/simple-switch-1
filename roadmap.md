@@ -103,7 +103,8 @@
 
 - [x] Step 1: move exam pages, UPSC banner and admin hints to the 2027 cycle; add the updated badge to previous-year papers and the admit cards page.
 - [ ] Admit cards page has no public address (`AdmitCards` is imported in `src/App.tsx` but has no route) — waiting on the owner's decision to restore it.
-- [ ] Step 2: author profiles for Aarav M. and Vikram N. with short experience bios and Person schema.
+- [x] Step 2: author profiles for Aarav M. (`/author/aarav-m`, UPSC) and Vikram N. (`/author/vikram-n`, Defence) with short experience bios and Person schema; 170 UPSC and 7 Defence articles moved to them, new UPSC bot drafts use Aarav M.
+- [ ] Author photos for Aarav M. and Vikram N. (waiting on images from the owner).
 - [ ] Step 3: `explainer_cluster_queries` table and the explainer blueprint plan.
 - [ ] Step 4: `/explainer` command in the bulletin bot with the 1200px image gate and cross-section links.
 - [ ] Step 5: daily explainer cron pulse, one draft per run.

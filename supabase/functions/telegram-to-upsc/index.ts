@@ -5,6 +5,7 @@
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { corsHeaders } from '../_shared/cors.ts';
+import { resolveEditorialByline } from '../_shared/editorial_authors.ts';
 
 const MODEL = 'openai/gpt-6-astra';
 
@@ -189,7 +190,7 @@ Deno.serve(async (req) => {
         slug,
         content,
         excerpt: parsed.excerpt ? String(parsed.excerpt) : null,
-        author: 'TheBulletinBriefs UPSC Desk',
+        ...(await resolveEditorialByline(admin, 'upscbriefs', 'TheBulletinBriefs UPSC Desk')),
         category_id: categoryId,
         meta_title: parsed.meta_title ? String(parsed.meta_title) : null,
         meta_description: parsed.meta_description ? String(parsed.meta_description) : null,

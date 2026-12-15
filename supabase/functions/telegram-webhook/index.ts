@@ -15,7 +15,7 @@ import { curateDailyMix, handleMixCallback } from './daily_mix.ts';
 import { handleBulletin } from './bulletin_agent.ts';
 import { syncConnectorKeys, bulletinToken } from '../_shared/connector_keys.ts';
 import { importPlan } from './cluster_agent.ts';
-import { seedEditorialAuthors } from './authors.ts';
+import { seedEditorialAuthors } from '../_shared/editorial_authors.ts';
 import { importExamPlan } from './exam_agent.ts';
 import { notifyHackathonSubmission } from './hackathon_review.ts';
 
