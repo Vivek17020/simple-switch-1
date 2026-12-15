@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { SEOHead } from "@/utils/seo";
+import { SITE_URL } from "@/lib/site-url";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/public/navbar";
 import { Footer } from "@/components/public/footer";
@@ -96,21 +97,25 @@ export default function AuthorPage() {
   const authorBio = profile.author_bio || `Articles by ${authorName}`;
   const articleCount = articles?.length || 0;
 
+  const authorUrl = `${SITE_URL}/author/${profile.username}`;
   const authorSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "url": authorUrl,
     "mainEntity": {
       "@type": "Person",
+      "@id": `${authorUrl}#person`,
       "name": authorName,
       "alternateName": profile.username,
       "description": authorBio,
       "image": profile.author_image_url || profile.avatar_url,
       "jobTitle": profile.job_title || "Writer",
-      "url": `https://www.thebulletinbriefs.in/author/${profile.username}`,
+      "url": authorUrl,
       "sameAs": profile.linkedin_url ? [profile.linkedin_url] : [],
-      "affiliation": {
+      "worksFor": {
         "@type": "NewsMediaOrganization",
-        "name": "TheBulletinBriefs"
+        "name": "TheBulletinBriefs",
+        "url": SITE_URL
       }
     },
     "breadcrumb": {
@@ -120,19 +125,13 @@ export default function AuthorPage() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": window.location.origin
+          "item": SITE_URL
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Authors",
-          "item": `${window.location.origin}/authors`
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
           "name": authorName,
-          "item": `${window.location.origin}/author/${profile.username}`
+          "item": authorUrl
         }
       ]
     }
@@ -143,7 +142,7 @@ export default function AuthorPage() {
       <SEOHead
         title={`${authorName} - Author at TheBulletinBriefs`}
         description={authorBio}
-        canonicalUrl={`https://www.thebulletinbriefs.in/author/${profile.username}`}
+        canonicalUrl={authorUrl}
         image={profile.author_image_url || profile.avatar_url}
         type="website"
       />

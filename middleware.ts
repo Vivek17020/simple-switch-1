@@ -1,6 +1,6 @@
 import { DEAD_URLS } from "./src/lib/dead-urls.js";
 import { WEB3_HUBS, isWeb3Slug, web3HubForSlug } from "./src/lib/web3-links.js";
-import { isCrawler, renderArticleHtml, type CrawlerArticle } from "./src/lib/crawler-html.js";
+import { isCrawler, renderArticleHtml, type CrawlerArticle, type CrawlerAuthor } from "./src/lib/crawler-html.js";
 import { SITE_URL, articleCanonicalUrl } from "./src/lib/site-url.js";
 
 
@@ -135,7 +135,24 @@ function moved(path: string) {
 }
 
 const ARTICLE_FIELDS =
-  "slug,title,content,excerpt,author,image_url,meta_title,meta_description,canonical_url,published_at,updated_at,created_at,tags";
+  "slug,title,content,excerpt,author,author_id,image_url,meta_title,meta_description,canonical_url,published_at,updated_at,created_at,tags";
+
+/** Public author details for the byline; any failure means the plain name is used. */
+async function authorForCrawler(authorId: string | null | undefined): Promise<CrawlerAuthor | null> {
+  if (!authorId || !/^[0-9a-f-]{36}$/i.test(authorId)) return null;
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/public_profiles?select=username,full_name,job_title,author_bio,linkedin_url` +
+        `&id=eq.${authorId}&limit=1`,
+      { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as CrawlerAuthor[];
+    return Array.isArray(rows) && rows[0] ? rows[0] : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Crawlers receive a standalone article document; readers continue to receive
@@ -150,13 +167,15 @@ async function articleForCrawler(request: Request, slug: string, sectionPath: st
       { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } },
     );
     if (!rowsRes.ok) return undefined;
-    const rows = (await rowsRes.json()) as Array<CrawlerArticle & { canonical_url?: string | null }>;
+    const rows = (await rowsRes.json()) as Array<
+      CrawlerArticle & { canonical_url?: string | null; author_id?: string | null }
+    >;
     const article = Array.isArray(rows) ? rows[0] : undefined;
     if (!article || article.slug !== slug) return undefined;
     const canonical = sectionPath
       ? `${SITE_URL}${sectionPath}`
       : articleCanonicalUrl(slug, article.canonical_url);
-    const html = renderArticleHtml(article, canonical);
+    const html = renderArticleHtml(article, canonical, await authorForCrawler(article.author_id));
     if (!html) return undefined;
     return new Response(html, {
       status: 200,

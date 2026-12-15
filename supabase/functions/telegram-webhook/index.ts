@@ -15,7 +15,7 @@ import { curateDailyMix, handleMixCallback } from './daily_mix.ts';
 import { handleBulletin } from './bulletin_agent.ts';
 import { syncConnectorKeys, bulletinToken } from '../_shared/connector_keys.ts';
 import { importPlan } from './cluster_agent.ts';
-import { seedExperts } from './authors.ts';
+import { seedEditorialAuthors } from './authors.ts';
 import { importExamPlan } from './exam_agent.ts';
 import { notifyHackathonSubmission } from './hackathon_review.ts';
 
@@ -68,10 +68,10 @@ Deno.serve(async (req) => {
     catch (e) { console.error(e); return ok({ ok: false }); }
   }
 
-  // Idempotent setup of the fixed expert author profiles (no user input).
+  // Idempotent setup of the fixed editorial author profiles (no user input, no article changes).
   if (new URL(req.url).searchParams.get('seed') === 'authors') {
     const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-    try { return ok({ ok: true, ...(await seedExperts(sb)) }); }
+    try { return ok({ ok: true, ...(await seedEditorialAuthors(sb)) }); }
     catch (e) { console.error(e); return ok({ ok: false, error: String((e as any)?.message ?? e) }); }
   }
 

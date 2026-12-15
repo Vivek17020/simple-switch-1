@@ -71,6 +71,49 @@ describe("renderArticleHtml", () => {
   });
 });
 
+describe("article author for crawlers", () => {
+  const profile = {
+    username: "aarav-m",
+    full_name: "Aarav M.",
+    job_title: "Policy & Governance Analyst",
+    author_bio: "Aarav M. has experience in Indian public policy.",
+    linkedin_url: null,
+  };
+  const jsonLd = (html: string) =>
+    JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]);
+
+  it("describes a profiled author as a Person linked to their author page", () => {
+    const html = renderArticleHtml(article, canonical, profile) as string;
+    expect(jsonLd(html).author).toEqual({
+      "@type": "Person",
+      "@id": "https://www.thebulletinbriefs.in/author/aarav-m#person",
+      name: "Aarav M.",
+      url: "https://www.thebulletinbriefs.in/author/aarav-m",
+      jobTitle: "Policy & Governance Analyst",
+      description: "Aarav M. has experience in Indian public policy.",
+      worksFor: { "@type": "Organization", name: "TheBulletinBriefs", url: "https://www.thebulletinbriefs.in" },
+    });
+    expect(html).toContain(
+      'By <a rel="author" href="https://www.thebulletinbriefs.in/author/aarav-m">Aarav M.</a>, Policy &amp; Governance Analyst',
+    );
+  });
+
+  it("adds no title, bio or profile link for an author without a profile", () => {
+    const html = renderArticleHtml(article, canonical) as string;
+    expect(jsonLd(html).author).toEqual({ "@type": "Person", name: "Desk" });
+    expect(html).toContain("<p>By Desk · ");
+    expect(html).not.toContain('rel="author"');
+  });
+
+  it("lists LinkedIn only when the profile has an https link", () => {
+    const withLink = renderArticleHtml(article, canonical, {
+      ...profile,
+      linkedin_url: "https://www.linkedin.com/in/example/",
+    }) as string;
+    expect(jsonLd(withLink).author.sameAs).toEqual(["https://www.linkedin.com/in/example/"]);
+  });
+});
+
 describe("safeArticleBody", () => {
   it("drops inline binary images and script links", () => {
     const out = safeArticleBody('<img src="data:image/png;base64,AAAA"><a href="javascript:x()">t</a><p>ok</p>');

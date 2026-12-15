@@ -1,5 +1,5 @@
 import { cleanInternalLinks } from "./clean-internal-links.js";
-import { DEFAULT_SHARE_IMAGE } from "./site-url.js";
+import { DEFAULT_SHARE_IMAGE, SITE_URL } from "./site-url.js";
 
 /** First-response HTML for search and social crawlers. */
 
@@ -25,7 +25,34 @@ export type CrawlerArticle = {
   tags?: string[] | null;
 };
 
+/** Public author details for the byline; every field is optional and never invented. */
+export type CrawlerAuthor = {
+  username?: string | null;
+  full_name?: string | null;
+  job_title?: string | null;
+  author_bio?: string | null;
+  linkedin_url?: string | null;
+};
+
 const SITE_TITLE = "TheBulletinBriefs";
+
+/** schema.org author for an article: a Person with only the details the profile really has. */
+export function authorSchema(name: string | null | undefined, profile?: CrawlerAuthor | null) {
+  const displayName = (profile?.full_name || name || "").trim();
+  if (!displayName) return { "@type": "Organization", name: SITE_TITLE };
+  const person: Record<string, unknown> = { "@type": "Person", name: displayName };
+  const username = (profile?.username || "").trim();
+  if (username) {
+    const url = `${SITE_URL}/author/${encodeURIComponent(username)}`;
+    person["@id"] = `${url}#person`;
+    person.url = url;
+  }
+  if (profile?.job_title?.trim()) person.jobTitle = profile.job_title.trim();
+  if (profile?.author_bio?.trim()) person.description = profile.author_bio.trim();
+  if (/^https:\/\//.test(profile?.linkedin_url || "")) person.sameAs = [profile!.linkedin_url];
+  if (profile) person.worksFor = { "@type": "Organization", name: SITE_TITLE, url: SITE_URL };
+  return person;
+}
 
 export function escapeHtml(value: string): string {
   return value
@@ -63,7 +90,11 @@ export function articleHeadValues(article: CrawlerArticle, canonicalUrl: string)
 }
 
 /** Builds a standalone article document without fetching the SPA shell. */
-export function renderArticleHtml(article: CrawlerArticle, canonicalUrl: string): string | null {
+export function renderArticleHtml(
+  article: CrawlerArticle,
+  canonicalUrl: string,
+  author?: CrawlerAuthor | null,
+): string | null {
   const head = articleHeadValues(article, canonicalUrl);
   if (!head.title || !article.slug) return null;
 
@@ -93,7 +124,7 @@ export function renderArticleHtml(article: CrawlerArticle, canonicalUrl: string)
     image: [head.image],
     mainEntityOfPage: head.canonicalUrl,
     url: head.canonicalUrl,
-    author: { "@type": article.author ? "Person" : "Organization", name: article.author || SITE_TITLE },
+    author: authorSchema(article.author, author),
     publisher: { "@type": "Organization", name: SITE_TITLE },
   };
   if (published) jsonLd.datePublished = published;
@@ -102,8 +133,14 @@ export function renderArticleHtml(article: CrawlerArticle, canonicalUrl: string)
     `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`,
   );
 
+  const bylineName = (author?.full_name || article.author || "").trim();
   const byline = [
-    article.author ? `By ${escapeHtml(article.author)}` : "",
+    bylineName
+      ? author?.username
+        ? `By <a rel="author" href="${SITE_URL}/author/${encodeURIComponent(author.username)}">${escapeHtml(bylineName)}</a>` +
+          (author.job_title ? `, ${escapeHtml(author.job_title)}` : "")
+        : `By ${escapeHtml(bylineName)}`
+      : "",
     published ? `<time datetime="${escapeHtml(published)}">${escapeHtml(published.slice(0, 10))}</time>` : "",
   ]
     .filter(Boolean)

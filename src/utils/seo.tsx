@@ -244,6 +244,7 @@ export function generateArticleStructuredData(article: {
     } : undefined,
     "author": {
       "@type": "Person",
+      "@id": article.authorUsername ? `https://www.thebulletinbriefs.in/author/${article.authorUsername}#person` : undefined,
       "name": article.author,
       "alternateName": article.authorUsername,
       "jobTitle": article.authorJobTitle || "Journalist",
