@@ -2883,6 +2883,102 @@ export type Database = {
           },
         ]
       }
+      explainer_cluster_queries: {
+        Row: {
+          angle: string
+          article_id: string | null
+          author_username: string
+          bridges: NonNullable<Json>
+          category_slug: string
+          code: string
+          created_at: string
+          diagram: string
+          drafted_at: string | null
+          existing_article_id: string | null
+          id: string
+          last_error: string | null
+          pillar: string
+          pillar_name: string
+          primary_sources: NonNullable<Json>
+          priority: number
+          published_at: string | null
+          related_slugs: NonNullable<Json>
+          status: string
+          subcategory_slug: string
+          syllabus_anchor: string
+          target_query: string
+          tg_chat_id: number | null
+          tg_message_id: number | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          angle: string
+          article_id?: string | null
+          author_username: string
+          bridges?: NonNullable<Json>
+          category_slug: string
+          code: string
+          created_at?: string
+          diagram?: string
+          drafted_at?: string | null
+          existing_article_id?: string | null
+          id?: string
+          last_error?: string | null
+          pillar: string
+          pillar_name: string
+          primary_sources?: NonNullable<Json>
+          priority?: number
+          published_at?: string | null
+          related_slugs?: NonNullable<Json>
+          status?: string
+          subcategory_slug: string
+          syllabus_anchor: string
+          target_query: string
+          tg_chat_id?: number | null
+          tg_message_id?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          angle?: string
+          article_id?: string | null
+          author_username?: string
+          bridges?: NonNullable<Json>
+          category_slug?: string
+          code?: string
+          created_at?: string
+          diagram?: string
+          drafted_at?: string | null
+          existing_article_id?: string | null
+          id?: string
+          last_error?: string | null
+          pillar?: string
+          pillar_name?: string
+          primary_sources?: NonNullable<Json>
+          priority?: number
+          published_at?: string | null
+          related_slugs?: NonNullable<Json>
+          status?: string
+          subcategory_slug?: string
+          syllabus_anchor?: string
+          target_query?: string
+          tg_chat_id?: number | null
+          tg_message_id?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "explainer_cluster_queries_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       global_events: {
         Row: {
           city_id: string | null
