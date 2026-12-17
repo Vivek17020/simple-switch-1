@@ -23,6 +23,7 @@ import { CLUSTER_HELP, clusterPulse, handleClusterButton, handleClusterCommand }
 
 import { sameInternalLinks } from './exam_link_lock.ts';
 import { EXAM_HELP, examPulse, handleExamButton, handleExamCommand, handleExamPhoto } from './exam_agent.ts';
+import { EXPLAINER_HELP, handleExplainerButton, handleExplainerCommand, handleExplainerPhoto, isExplainerCallback } from './explainer_agent.ts';
 import { CYCLE_COMMANDS, CYCLE_HELP, cyclePulse, handleCycleButton, handleCycleCommand, isCycleCallback, cycleCommandYear, type CycleDeps } from './cycle_agent.ts';
 import { EXAM_CATEGORY_SLUGS, EXAM_PARENT_SLUGS } from './exam_rules.ts';
 import { WEB3_HELP, handleWeb3Button, handleWeb3Command, web3WeekendPulse } from './web3_agent.ts';
@@ -65,6 +66,8 @@ const HELP = [
   '',
   EXAM_HELP,
   '',
+  EXPLAINER_HELP,
+  '',
   CYCLE_HELP,
   '',
   WEB3_HELP,
@@ -90,6 +93,7 @@ const BOT_COMMANDS = [
   { command: 'events_reject_all', description: 'Decline all pending events' },
   { command: 'event_pulse', description: 'Fetch new tech conferences for one-tap review' },
   { command: 'exam', description: 'Manage exam-topic article drafts' },
+  { command: 'explainer', description: 'Manage how-it-works explainer drafts' },
   ...CYCLE_COMMANDS,
   { command: 'cluster', description: 'Manage technology topic drafts' },
   { command: 'web3', description: 'Manage Web3 article reviews' },
@@ -1343,7 +1347,7 @@ export async function handleBulletin(req: Request): Promise<Response> {
       else void review.catch((e) => console.error('hackathon review callback failed:', e));
       return ok();
     }
-    background(cq.message?.chat?.id, isExam ? handleExamButton(supabase, cq, send, tg, examRefresh(supabase)) : isWeb3 ? handleWeb3Button(supabase, cq, send, tg) : isCluster ? handleClusterButton(supabase, cq, send, tg) : handleButton(supabase, cq));
+    background(cq.message?.chat?.id, isExplainerCallback(cq.data) ? handleExplainerButton(supabase, cq, send, tg) : isExam ? handleExamButton(supabase, cq, send, tg, examRefresh(supabase)) : isWeb3 ? handleWeb3Button(supabase, cq, send, tg) : isCluster ? handleClusterButton(supabase, cq, send, tg) : handleButton(supabase, cq));
     return ok();
   }
 
@@ -1372,6 +1376,7 @@ export async function handleBulletin(req: Request): Promise<Response> {
     return ok();
   }
   if ((msg.photo?.length || msg.document) && msg.reply_to_message && await handleExamPhoto(supabase, msg, send, tg)) return ok();
+  if ((msg.photo?.length || msg.document) && msg.reply_to_message && await handleExplainerPhoto(supabase, msg, send, tg)) return ok();
 
   const [cmd, ...rest] = text.split(/\s+/);
   const arg = rest.join(' ');
@@ -1406,6 +1411,7 @@ export async function handleBulletin(req: Request): Promise<Response> {
     case '/web3': background(chatId, handleWeb3Command(supabase, chatId, arg, send)); break;
     case '/cluster': background(chatId, handleClusterCommand(supabase, chatId, arg, send)); break;
     case '/exam': background(chatId, handleExamCommand(supabase, chatId, arg, send, tg, examRefresh(supabase))); break;
+    case '/explainer': background(chatId, handleExplainerCommand(supabase, chatId, arg, send, tg)); break;
     case '/help': case '/start': await send(chatId, HELP); break;
     case '/refresh':
       if (!arg) await send(chatId, 'Usage: /refresh &lt;article slug or link&gt;');

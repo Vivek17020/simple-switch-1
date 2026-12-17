@@ -90,6 +90,7 @@ export function explainerIssues(html: string, bridges: Bridge[]): { blocking: st
   if (!/class="mermaid"/.test(html)) blocking.push('No diagram');
   if (/<img\b/i.test(html)) blocking.push('Contains an image tag');
   if (/<(h1|script|style|iframe)\b/i.test(html)) blocking.push('Contains a tag that is not allowed (h1, script, style, iframe)');
+  if (/<[^>]+\son\w+\s*=/i.test(html)) blocking.push('Contains inline script attributes');
   const fluff = fluffHits(html);
   if (fluff.length) blocking.push(`Filler phrases: ${fluff.join(', ')}`);
   if (!externalLinks(html).length) blocking.push('No link to an official source');
