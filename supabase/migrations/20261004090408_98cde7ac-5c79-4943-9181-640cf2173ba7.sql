@@ -1,0 +1,1 @@
+REVOKE ALL ON public.daily_mix_logs FROM anon, authenticated;
