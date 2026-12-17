@@ -1,0 +1,2 @@
+ALTER TABLE public.homepage_videos ADD COLUMN IF NOT EXISTS source_run_id TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS homepage_videos_source_run_id_key ON public.homepage_videos(source_run_id) WHERE source_run_id IS NOT NULL;
