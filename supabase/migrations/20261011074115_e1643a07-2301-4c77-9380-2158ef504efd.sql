@@ -1,1 +1,0 @@
-REVOKE EXECUTE ON FUNCTION public.bump_school_resource_click() FROM PUBLIC, anon, authenticated;

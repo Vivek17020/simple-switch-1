@@ -1,3 +1,0 @@
-# supabase/functions decisions
-- Non-tech editorial bylines are fixed in `supabase/functions/_shared/editorial_authors.ts` (section → author, seeded with `telegram-webhook?seed=authors`, which never reassigns articles or returns passwords); bots take bylines from `resolveEditorialByline`, falling back to the desk name — keeps one source for names and bios.
-- Bulk byline changes on published articles run with `session_replication_role = replica` in one transaction, because any plain article update fires push-notification, indexing and `updated_at` triggers — avoids mass notifications and false "updated" dates.
