@@ -1,2 +1,0 @@
-ALTER TABLE public.hackathons ADD COLUMN IF NOT EXISTS source_id text, ADD COLUMN IF NOT EXISTS image_url text;
-CREATE UNIQUE INDEX IF NOT EXISTS idx_hackathons_source_identity ON public.hackathons (source_platform, source_id) WHERE source_platform IS NOT NULL AND source_id IS NOT NULL;

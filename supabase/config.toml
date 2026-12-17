@@ -1,7 +1,0 @@
-project_id = "tadcyglvsjycpgsjkywj"
-
-[functions.telegram-webhook]
-verify_jwt = false
-
-[functions.telegram-to-upsc]
-verify_jwt = false

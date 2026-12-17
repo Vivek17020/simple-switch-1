@@ -1,2 +1,0 @@
-ALTER TABLE public.articles DROP CONSTRAINT articles_status_check;
-ALTER TABLE public.articles ADD CONSTRAINT articles_status_check CHECK (status = ANY (ARRAY['draft'::text, 'published'::text, 'archived'::text, 'scheduled'::text]));
